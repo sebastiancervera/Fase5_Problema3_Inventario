@@ -1,0 +1,37 @@
+# ---------------------------------------------------------
+# Programa: Auditoría de Inventario - Problema 3
+# Curso: Fundamentos de Programación - UNAD
+# Autor: Heraldo Sebastián Cervera Franco
+# Código fuente: autoría propia
+# ---------------------------------------------------------
+
+# Módulo para calcular la cantidad a pedir
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+# Matriz de inventario: [Código, Nombre, Stock Actual, Stock Mínimo]
+inventario = [
+    ["A01", "Teclado", 3, 5],
+    ["A02", "Mouse", 10, 8],
+    ["A03", "Monitor", 1, 4],
+    ["A04", "USB 32GB", 7, 7],
+    ["A05", "Audífonos", 0, 2]
+]
+
+print("=== LISTA DE PEDIDOS ===\n")
+
+# Recorrido de la matriz
+for item in inventario:
+    codigo = item[0]
+    nombre = item[1]
+    stock_actual = item[2]
+    stock_minimo = item[3]
+
+    # Llamado al módulo
+    cantidad_pedir = calcular_pedido(stock_actual, stock_minimo)
+
+    # Salida
+    print(f"Artículo: {nombre} | Cantidad a pedir: {cantidad_pedir}")
